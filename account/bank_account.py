@@ -3,6 +3,7 @@ and withdraw funds, as well as to update the balance."""
 
 from .client import Client
 from decimal import Decimal
+from .account_status import AccountStatus
 
 class BankAccount:
     """Represents a bank account with an ID, balance, owner, and status."""
