@@ -49,3 +49,8 @@ class BankAccount:
     def withdraw(self, amount: Decimal) -> None:
         """Withdraws the specified amount from the bank account."""
         self.update_balance(-amount)
+
+    def __str__(self) -> str:
+        """Returns a string representation of the bank account."""
+        return (f"BankAccount Number: {self.__account_id} "
+        f"Balance: ${self.__balance:,.2f}")
