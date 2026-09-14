@@ -1,6 +1,11 @@
+"""This module defines the BankAccount class. It provides methods to deposit 
+and withdraw funds, as well as to update the balance."""
+
+from .client import Client
 from decimal import Decimal
 
 class BankAccount:
+    """Represents a bank account with an ID, balance, owner, and status."""
     def __init__(self,
         account_id: int,
         balance: Decimal,
