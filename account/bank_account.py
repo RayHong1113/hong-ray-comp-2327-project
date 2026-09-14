@@ -1,0 +1,45 @@
+from decimal import Decimal
+
+class BankAccount:
+    def __init__(self,
+        account_id: int,
+        balance: Decimal,
+        owner: Client,
+        status: AccountStatus
+    ):
+        self.__account_id = account_id
+        self.__balance = balance
+        self.__owner = owner
+        self.__status = status
+
+    @property
+    def account_id(self) -> int:
+        """Returns the id of the bank account."""
+        return self.__account_id
+
+    @property
+    def balance(self) -> Decimal:
+        """Returns the balance of the bank account."""
+        return self.__balance
+
+    @property
+    def owner(self) -> Client:
+        """Returns the owner of the bank account."""
+        return self.__owner
+
+    @property
+    def status(self) -> AccountStatus :
+        """Returns the status of the bank account."""
+        return self.__status
+
+    def update_balance(self, amount: Decimal) -> None:
+        """Updates the balance of the bank account by adding the specified amount."""
+        self.__balance = self.__balance + amount
+
+    def deposit(self, amount: Decimal) -> None:
+        """Deposits the specified amount into the bank account."""
+        self.update_balance(amount)
+
+    def withdraw(self, amount: Decimal) -> None:
+        """Withdraws the specified amount from the bank account."""
+        self.update_balance(-amount)
