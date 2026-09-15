@@ -1,9 +1,13 @@
 """This module defines the BankAccount class. It provides methods to deposit 
 and withdraw funds, as well as to update the balance."""
 
-from .client import Client
 from decimal import Decimal
+from .client import Client
 from .account_status import AccountStatus
+
+__author__ = "Ray Hong"
+__version__ = "1.0.0"
+
 
 class BankAccount:
     """Represents a bank account with an ID, balance, owner, and status."""

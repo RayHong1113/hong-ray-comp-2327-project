@@ -1,6 +1,12 @@
 """This module defines the Client class. It represents a client with an ID, name, 
 and email address."""
 
+from email_validator import validate_email, EmailNotValidError
+
+__author__ = "Ray Hong"
+__version__ = "1.0.0"
+
+
 class Client:
     """Represents a client with an ID, name, and email address."""
     def __init__(self,
@@ -29,4 +35,9 @@ class Client:
 
     @email_address.setter
     def email_address(self, email_address: str) -> None:
+        try:
+            validated_email = validate_email(email_address, check_deliverability=False)
+            print(f"Normalized email: {validated_email.normalized}")
+        except EmailNotValidError as exception:
+            print(f"Error: {exception}")
         self.__email_address = email_address
