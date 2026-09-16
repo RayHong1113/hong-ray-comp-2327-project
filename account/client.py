@@ -14,6 +14,16 @@ class Client:
         name: str,
         email_address: str
     ):
+        # Check whether client_id, name, and email_address meet the requirements
+        if client_id <= 0:
+            raise ValueError("client_id must be a value greater than zero.")
+        if not name.strip():
+            raise ValueError("name must be a non-empty string.")
+        try:
+            validate_email(email_address, check_deliverability=False)
+        except EmailNotValidError:
+            raise ValueError("email_address must be a valid email address.")
+
         self.__client_id = client_id
         self.__name = name
         self.__email_address = email_address
@@ -38,6 +48,10 @@ class Client:
         try:
             validated_email = validate_email(email_address, check_deliverability=False)
             print(f"Normalized email: {validated_email.normalized}")
-        except EmailNotValidError as exception:
-            print(f"Error: {exception}")
+        except EmailNotValidError:
+            raise ValueError("email_address must be a valid email address.")
         self.__email_address = email_address
+
+    def __str__(self) -> str:
+        """Returns a string representation of the client."""
+        return f"{self.__name} [{self.__client_id}] - {self.__email_address}"
