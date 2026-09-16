@@ -201,3 +201,15 @@ class TestBankAccountMethods(unittest.TestCase):
 
         #Assert
         self.assertEqual(self.bank_account_1.balance, expected_balance)
+
+    def test_str_method(self):
+        """Test the __str__ method of the BankAccount class."""
+        #Arrange
+        expected_str = (f"BankAccount Number: {self.bank_account_1.account_id} "
+        f"Balance: ${self.bank_account_1.balance:,.2f}")
+
+        #Act
+        actual_str = str(self.bank_account_1)
+
+        #Assert
+        self.assertEqual(actual_str, expected_str)
