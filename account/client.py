@@ -18,15 +18,12 @@ class Client:
         if client_id <= 0:
             raise ValueError("client_id must be a value greater than zero.")
         if not name.strip():
-            raise ValueError("name must be a non-empty string.")
-        try:
-            validate_email(email_address, check_deliverability=False)
-        except EmailNotValidError:
-            raise ValueError("email_address must be a valid email address.")
+            raise ValueError("name cannot be an empty string.")
+        validated_email = validate_email(email_address, check_deliverability=False)
 
         self.__client_id = client_id
         self.__name = name
-        self.__email_address = email_address
+        self.__email_address = validated_email.normalized
 
     @property
     def client_id(self) -> int:
@@ -45,12 +42,9 @@ class Client:
 
     @email_address.setter
     def email_address(self, email_address: str) -> None:
-        try:
-            validated_email = validate_email(email_address, check_deliverability=False)
-            print(f"Normalized email: {validated_email.normalized}")
-        except EmailNotValidError:
-            raise ValueError("email_address must be a valid email address.")
-        self.__email_address = email_address
+        validated_email = validate_email(email_address, check_deliverability=False)
+
+        self.__email_address = validated_email.normalized
 
     def __str__(self) -> str:
         """Returns a string representation of the client."""

@@ -21,7 +21,6 @@ class BankAccount:
         if account_id <= 0:
             raise ValueError("account_id must be a value greater than zero.")
 
-
         self.__account_id = account_id
         self.__balance = balance
         self.__owner = owner
@@ -60,7 +59,7 @@ class BankAccount:
 
     def withdraw(self, amount: Decimal) -> None:
         """Withdraws the specified amount from the bank account."""
-        if amount <= 0:
+        if amount < 0:
             raise ValueError("amount must be a value greater than or equal to zero.")
         if amount > self.__balance:
             raise ValueError("amount cannot exceed the account balance.")
@@ -69,5 +68,5 @@ class BankAccount:
 
     def __str__(self) -> str:
         """Returns a string representation of the bank account."""
-        return (f"BankAccount Number: {self.__account_id} "
+        return (f"Account Number: {self.__account_id} "
         f"Balance: ${self.__balance:,.2f}")

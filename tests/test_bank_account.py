@@ -54,9 +54,10 @@ class TestBankAccountInit(unittest.TestCase):
         bank_account_1 = BankAccount(valid_account_id, valid_balance, self.owner, valid_status)
 
         #Assert
-        self.assertEqual(bank_account_1.account_id, bank_account_1._BankAccount__account_id)
-        self.assertEqual(bank_account_1.balance, bank_account_1._BankAccount__balance)
-        self.assertEqual(bank_account_1.status, bank_account_1._BankAccount__status)
+        self.assertEqual(valid_account_id, bank_account_1._BankAccount__account_id)
+        self.assertEqual(valid_balance, bank_account_1._BankAccount__balance)
+        self.assertEqual(self.owner, bank_account_1._BankAccount__owner)
+        self.assertEqual(valid_status, bank_account_1._BankAccount__status)
 
 class TestBankAccountProperties(unittest.TestCase):
     """Unit tests for the properties of the BankAccount class."""
@@ -158,13 +159,13 @@ class TestBankAccountMethods(unittest.TestCase):
         """Test that withdrawing an amount of zero raises a ValueError."""
         #Arrange
         amount = 0.0
-        expected_message = "amount must be a value greater than or equal to zero."
+        expected_balance = self.bank_account_1.balance
 
-        #Act & Assert
-        with self.assertRaises(ValueError) as context:
-            self.bank_account_1.withdraw(amount)
+        #Act
+        self.bank_account_1.withdraw(amount)
 
-        self.assertEqual(str(context.exception), expected_message)
+        #Assert
+        self.assertEqual(self.bank_account_1.balance, expected_balance)
 
     def test_withdraw_amount_exceeds_balance(self):
         """Test that withdrawing an amount that exceeds the balance raises a ValueError."""
@@ -205,7 +206,7 @@ class TestBankAccountMethods(unittest.TestCase):
     def test_str_method(self):
         """Test the __str__ method of the BankAccount class."""
         #Arrange
-        expected_str = (f"BankAccount Number: {self.bank_account_1.account_id} "
+        expected_str = (f"Account Number: {self.bank_account_1.account_id} "
         f"Balance: ${self.bank_account_1.balance:,.2f}")
 
         #Act

@@ -1,5 +1,5 @@
 """
-This module is the unittest of bank_account.
+This module is the unittest of account_status.
 """
 
 import unittest
