@@ -17,6 +17,11 @@ class BankAccount:
         owner: Client,
         status: AccountStatus
     ):
+        # Check whether account_id meets the requirement
+        if account_id <= 0:
+            raise ValueError("account_id must be a value greater than zero.")
+
+
         self.__account_id = account_id
         self.__balance = balance
         self.__owner = owner
@@ -44,14 +49,22 @@ class BankAccount:
 
     def update_balance(self, amount: Decimal) -> None:
         """Updates the balance of the bank account by adding the specified amount."""
-        self.__balance = self.__balance + amount
+        self.__balance += amount
 
     def deposit(self, amount: Decimal) -> None:
         """Deposits the specified amount into the bank account."""
+        if amount < 0:
+            raise ValueError("amount must be a value greater than or equal to zero.")
+
         self.update_balance(amount)
 
     def withdraw(self, amount: Decimal) -> None:
         """Withdraws the specified amount from the bank account."""
+        if amount <= 0:
+            raise ValueError("amount must be a value greater than or equal to zero.")
+        if amount > self.__balance:
+            raise ValueError("amount cannot exceed the account balance.")
+
         self.update_balance(-amount)
 
     def __str__(self) -> str:
