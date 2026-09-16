@@ -14,6 +14,20 @@ class Client:
         name: str,
         email_address: str
     ):
+        """Initializes a new Client instance
+
+        Args:
+            client_id: Represents the unique identity of the client.
+            name: Represents the name of the client.
+            email_address: Represents the client's email address.
+
+        Raises:
+            ValueError: Raised When the value of the argument representing 
+                the client id is less than or equal to zero or when  the value 
+                of the argument representing the name is an empty string.
+            EmailNotValidError: Raised when the email address is invalid.
+        """
+
         # Check whether client_id, name, and email_address meet the requirements
         if client_id <= 0:
             raise ValueError("client_id must be a value greater than zero.")
@@ -42,10 +56,22 @@ class Client:
 
     @email_address.setter
     def email_address(self, email_address: str) -> None:
+        """Set the email address.
+
+        Args:
+            email_address: The email address.
+
+        Raises:
+            EmailNotValidError: Raised when  the email_address property is set 
+                and the argument representing email address 
+                is not a valid email address.
+        """
+
         validated_email = validate_email(email_address, check_deliverability=False)
 
         self.__email_address = validated_email.normalized
 
     def __str__(self) -> str:
         """Returns a string representation of the client."""
+
         return f"{self.__name} [{self.__client_id}] - {self.__email_address}"

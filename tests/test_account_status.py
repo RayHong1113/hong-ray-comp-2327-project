@@ -13,6 +13,7 @@ class TestAccountStatus(unittest.TestCase):
 
     def test_account_status_values(self):
         """Test the values of the AccountStatus enumeration."""
+
         self.assertEqual(AccountStatus.INACTIVE.value, 0)
         self.assertEqual(AccountStatus.ACTIVE.value, 1)
         self.assertEqual(AccountStatus.SUSPENDED.value, 2)
