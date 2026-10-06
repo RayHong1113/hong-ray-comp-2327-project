@@ -5,11 +5,11 @@ from enum import Enum
 class TransactionStatus(Enum):
     """The TransactionStatus enumeration represents the statuses of a transaction."""
 
-    PENDING = 0
+    PENDING = 1
     """Represent status is pending"""
 
-    PROCESSED = 1
+    PROCESSED = 2
     """Represent status is processed"""
 
-    FAILED = 2
+    FAILED = 3
     """Represent status is failed"""
