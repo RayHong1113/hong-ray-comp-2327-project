@@ -11,7 +11,6 @@ class Transaction(ABC):
     def __init__(self,
         transaction_id: str,
         amount: Decimal,
-        status: TransactionStatus,
         account: BankAccount
     ):
         """A Transaction is initialized with a status of "pending".
@@ -38,7 +37,6 @@ class Transaction(ABC):
 
         self.__transaction_id = transaction_id
         self.__amount = amount
-        self.__status = status
         self.__account = account
 
         self.__status = TransactionStatus.PENDING

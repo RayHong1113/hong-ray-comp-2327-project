@@ -12,7 +12,6 @@ class BankTransferTransaction(Transaction):
 
     def __init__(self, transaction_id: str,
                 amount: Decimal,
-                status: TransactionStatus,
                 source_account: BankAccount,
                 target_account: BankAccount
     ):
@@ -32,7 +31,6 @@ class BankTransferTransaction(Transaction):
                         """
         super().__init__(transaction_id,
                         amount,
-                        status,
                         source_account
         )
 
@@ -70,4 +68,4 @@ class BankTransferTransaction(Transaction):
         return f"""ID: {self.transaction_id}
 STATUS: {self.status.name}
 AMOUNT: ${self.amount:,.2f}
-SOURCE ACCT: {self.account.account_id} --> {self.__target_account.account_id}"""
+SOURCE ACCT: {self.account.account_id} --> TARGET ACCT: {self.__target_account.account_id}"""
