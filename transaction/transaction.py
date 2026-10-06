@@ -14,7 +14,7 @@ class Transaction(ABC):
         status: TransactionStatus,
         account: BankAccount
     ):
-        """Initializes a new Transaction instance.
+        """A Transaction is initialized with a status of "pending".
         
                 Args:
                     transaction_id(str): Represents the unique identity of the transaction.
@@ -40,6 +40,8 @@ class Transaction(ABC):
         self.__amount = amount
         self.__status = status
         self.__account = account
+
+        self.__status = TransactionStatus.PENDING
 
     @property
     def transaction_id(self) -> str:
@@ -78,7 +80,6 @@ class Transaction(ABC):
 
         pass
 
-    @property
     @abstractmethod
     def process(self) -> None:
         """The method processes the transaction. When a 
@@ -87,9 +88,9 @@ class Transaction(ABC):
         pass
 
     def __str__(self) -> str:
-        """Returns a string representation of the BankAccount object."""
+        """Returns a string representation of the BankTransferTransaction object."""
 
-        return f"""ID: {self.__transaction_id}
-STATUS: {self.__status}
-AMOUNT: ${self.__amount:,.2f}
-SOURCE ACCT: {self.__account.account_id}"""
+        return f"""ID: {self.transaction_id}
+STATUS: {self.status.name}
+AMOUNT: ${self.amount:,.2f}
+SOURCE ACCT: {self.account.account_id}"""
