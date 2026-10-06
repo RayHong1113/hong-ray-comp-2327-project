@@ -1,3 +1,5 @@
+"""This module defines the BankTransferTransaction class."""
+
 from decimal import Decimal
 from transaction.transaction import Transaction
 from account.bank_account import BankAccount
@@ -9,10 +11,10 @@ class BankTransferTransaction(Transaction):
     source account to a target account."""
 
     def __init__(self, transaction_id: str,
-                amount:int,
+                amount: Decimal,
                 status: TransactionStatus,
-                target_account: BankAccount,
-                account: BankAccount
+                source_account: BankAccount,
+                target_account: BankAccount
     ):
         """Initializes a new BankTransferTransaction instance.
                 
@@ -31,17 +33,14 @@ class BankTransferTransaction(Transaction):
         super().__init__(transaction_id,
                         amount,
                         status,
-                        target_account
+                        source_account
         )
 
-        self.__amount = amount
-        self.status = status
         self.__target_account = target_account
-        self.__account = account
 
     @property
     def fees(self) -> Decimal:
-        percentage_fee = self.__amount * 0.007
+        percentage_fee = self.amount * Decimal("0.007")
         base_fee = 1
 
         if percentage_fee >= base_fee:
@@ -54,21 +53,21 @@ class BankTransferTransaction(Transaction):
 
         continue_process = True
 
-        if (self.__target_account != AccountStatus.ACTIVE
-            or self.__account != AccountStatus.ACTIVE
-            or (self.__amount + self.fees > self.__account.balance)):
+        if (self.__target_account.status != AccountStatus.ACTIVE
+            or self.account.status != AccountStatus.ACTIVE
+            or (self.amount + self.fees > self.account.balance)):
 
             self.status = TransactionStatus.FAILED
             continue_process = False
 
-        if self.status == TransactionStatus.PENDING and continue_process == True:
-            self.__account.withdraw(self.amount)
-            self.__account.withdraw(self.fees)
+        if self.status == TransactionStatus.PENDING and continue_process is True:
+            self.account.withdraw(self.amount)
+            self.account.withdraw(self.fees)
             self.__target_account.deposit(self.amount)
             self.status = TransactionStatus.PROCESSED
 
     def __str__(self):
-        return f"""ID: {self.__transaction_id}
-STATUS: {self.__status}
-AMOUNT: ${self.__amount:,.2f}
-SOURCE ACCT: {self.__account.account_id} --> {self.__target_account.account_id}"""
+        return f"""ID: {self.transaction_id}
+STATUS: {self.status.name}
+AMOUNT: ${self.amount:,.2f}
+SOURCE ACCT: {self.account.account_id} --> {self.__target_account.account_id}"""
