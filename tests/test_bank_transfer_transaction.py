@@ -58,6 +58,8 @@ class TestBankTransferTransaction(unittest.TestCase):
             BankTransferTransaction("10100", invalid_amount,
                 self.active_account_1, self.active_account_0)
 
+        self.assertEqual(expected_message, str(context.exception))
+
     def test_amount_is_zero(self):
         """Unit test amount is less than 0"""
 
