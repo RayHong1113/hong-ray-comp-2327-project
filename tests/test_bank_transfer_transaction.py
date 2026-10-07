@@ -7,6 +7,10 @@ from decimal import Decimal
 from transaction import BankTransferTransaction, TransactionStatus
 from account import AccountStatus, BankAccount, Client
 
+__author__ = "Ray Hong"
+__version__ = "1.0.0"
+
+
 class TestBankTransferTransaction(unittest.TestCase):
     """Unit tests for the BankTransferTransaction class."""
 
@@ -35,7 +39,7 @@ class TestBankTransferTransaction(unittest.TestCase):
         invalid_transaction_id = ""
         expected_message = "transaction_id cannot be blank."
 
-        # Act & Asset
+        # Act & Assert
         with self.assertRaises(ValueError) as context:
             BankTransferTransaction(invalid_transaction_id, Decimal("1000000"),
                 self.active_account_1, self.active_account_0)
@@ -45,7 +49,7 @@ class TestBankTransferTransaction(unittest.TestCase):
     def test_amount_is_less_than_zero(self):
         """Test amount is less than 0"""
 
-        #Arrange
+        # Arrange
         invalid_amount = Decimal("-9")
         expected_message = "amount must be greater than zero."
 

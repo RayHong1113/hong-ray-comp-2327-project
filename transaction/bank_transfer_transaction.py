@@ -6,6 +6,10 @@ from account.bank_account import BankAccount
 from account.account_status import AccountStatus
 from .transaction_status import TransactionStatus
 
+__author__ = "Ray Hong"
+__version__ = "1.0.0"
+
+
 class BankTransferTransaction(Transaction):
     """Represents a transaction where funds are transferred from a 
     source account to a target account."""
@@ -17,18 +21,19 @@ class BankTransferTransaction(Transaction):
     ):
         """Initializes a new BankTransferTransaction instance.
                 
-                        Args:
-                            transaction_id(str): Represents the unique identity of the transaction.
-                            amount(Decimal): Represents the amount of the transaction.
-                            status(TransactionStatus): Represents the status of the transaction.
-                            account(BankAccount): Represents the source account for the transaction.
-                
-                        Raises:
-                            ValueError: Raised when value of the argument representing the 
-                                transaction id is a blank string
-                            ValueError: Raised when value of the argument representing the 
-                                amount is less than or equal to zero
-                        """
+            Args:
+                transaction_id (str): Represents the unique identity of the transaction.
+                amount (Decimal): Represents the amount of the transaction.
+                source_account (BankAccount): Represents the source account for the transaction.
+                target_account (BankAccount): Represents the target account for the transaction.
+    
+            Raises:
+                ValueError: Raised when value of the argument representing the 
+                    transaction id is a blank string
+                ValueError: Raised when value of the argument representing the 
+                    amount is less than or equal to zero
+        """
+
         super().__init__(transaction_id,
                         amount,
                         source_account
@@ -39,7 +44,7 @@ class BankTransferTransaction(Transaction):
     @property
     def fees(self) -> Decimal:
         percentage_fee = self.amount * Decimal("0.007")
-        base_fee = 1
+        base_fee = Decimal("1.00")
 
         if percentage_fee >= base_fee:
             return percentage_fee
@@ -64,7 +69,9 @@ class BankTransferTransaction(Transaction):
             self.__target_account.deposit(self.amount)
             self.status = TransactionStatus.PROCESSED
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Returns a string representation of the BankTransferTransaction object."""
+
         return f"""ID: {self.transaction_id}
 STATUS: {self.status.name}
 AMOUNT: ${self.amount:,.2f}

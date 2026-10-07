@@ -8,6 +8,7 @@ from account.client import Client
 __author__ = "Ray Hong"
 __version__ = "1.0.0"
 
+
 class TestClient(unittest.TestCase):
     """Unit tests for the Client class."""
 

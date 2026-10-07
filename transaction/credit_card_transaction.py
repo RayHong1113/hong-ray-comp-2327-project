@@ -6,8 +6,12 @@ from account.bank_account import BankAccount
 from account.account_status import AccountStatus
 from .transaction_status import TransactionStatus
 
+__author__ = "Ray Hong"
+__version__ = "1.0.0"
+
+
 class CreditCardTransaction(Transaction):
-    """The class represents an account at a financial institution."""
+    """Represents an account at a financial institution."""
 
     def __init__(self, transaction_id: str,
                     amount: Decimal,
@@ -16,19 +20,22 @@ class CreditCardTransaction(Transaction):
         ):
         """Initializes a new CreditCardTransaction instance.
                     
-                Args:
-                    transaction_id(str): Represents the unique identity of the transaction.
-                    amount(Decimal): Represents the amount of the transaction.
-                    account(BankAccount): Represents the source account for the transaction.
-                    authorization_code(str): Represents the authorization code issued 
-                        by the credit card vendor.
-        
-                Raises:
-                    ValueError: Raised when value of the argument representing the 
-                        transaction id is a blank string
-                    ValueError: Raised when value of the argument representing the 
-                        amount is less than or equal to zero
-                            """
+        Args:
+            transaction_id (str): Represents the unique identity 
+                of the transaction.
+            amount (Decimal): Represents the amount of the transaction.
+            account (BankAccount): Represents the source account 
+                for the transaction.
+            authorization_code (str): Represents the authorization code
+                issued by the credit card vendor.
+
+        Raises:
+            ValueError: Raised when value of the argument representing 
+                the transaction id is a blank string
+            ValueError: Raised when value of the argument representing
+                the amount is less than or equal to zero
+        """
+
         super().__init__(transaction_id,
                     amount,
                     account,
@@ -59,8 +66,9 @@ class CreditCardTransaction(Transaction):
             self.account.withdraw(self.fees)
             self.status = TransactionStatus.PROCESSED
 
-    def __str__(self):
-        """Returns a string representation of the CreditCardTransaction object."""
+    def __str__(self) -> str:
+        """Returns a string representation of the 
+            CreditCardTransaction object."""
 
         return f"""ID: {self.transaction_id}
 STATUS: {self.status.name}

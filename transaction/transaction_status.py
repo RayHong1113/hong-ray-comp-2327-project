@@ -2,8 +2,13 @@
 
 from enum import Enum
 
+__author__ = "Ray Hong"
+__version__ = "1.0.0"
+
+
 class TransactionStatus(Enum):
-    """The TransactionStatus enumeration represents the statuses of a transaction."""
+    """The TransactionStatus enumeration represents the 
+        statuses of a transaction."""
 
     PENDING = 1
     """Represent status is pending"""

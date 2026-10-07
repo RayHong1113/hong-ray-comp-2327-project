@@ -5,6 +5,10 @@ from abc import ABC, abstractmethod
 from account.bank_account import BankAccount
 from .transaction_status import TransactionStatus
 
+__author__ = "Ray Hong"
+__version__ = "1.0.0"
+
+
 class Transaction(ABC):
     """Represents a bank account transaction."""
 
@@ -15,18 +19,17 @@ class Transaction(ABC):
     ):
         """A Transaction is initialized with a status of "pending".
         
-                Args:
-                    transaction_id(str): Represents the unique identity of the transaction.
-                    amount(Decimal): Represents the amount of the transaction.
-                    status(TransactionStatus): Represents the status of the transaction.
-                    account(BankAccount): Represents the source account for the transaction.
-        
-                Raises:
-                    ValueError: Raised when value of the argument representing the 
-                        transaction id is a blank string
-                    ValueError: Raised when value of the argument representing the 
-                        amount is less than or equal to zero
-                """
+        Args:
+            transaction_id (str): Represents the unique identity of the transaction.
+            amount (Decimal): Represents the amount of the transaction.
+            account (BankAccount): Represents the source account for the transaction.
+
+        Raises:
+            ValueError: Raised when value of the argument representing the 
+                transaction id is a blank string
+            ValueError: Raised when value of the argument representing the 
+                amount is less than or equal to zero
+        """
 
         # Check whether transaction id meets the requirement
         if not transaction_id.strip():
@@ -60,7 +63,7 @@ class Transaction(ABC):
         return self.__status
 
     @status.setter
-    def status(self, status: TransactionStatus):
+    def status(self, status: TransactionStatus) -> None:
         """Sets the status of the Transaction."""
 
         self.__status = status
@@ -86,7 +89,7 @@ class Transaction(ABC):
         pass
 
     def __str__(self) -> str:
-        """Returns a string representation of the BankTransferTransaction object."""
+        """Returns a string representation of the Transaction."""
 
         return f"""ID: {self.transaction_id}
 STATUS: {self.status.name}

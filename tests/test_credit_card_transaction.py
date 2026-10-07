@@ -28,7 +28,7 @@ class TestCreditCardTransaction(unittest.TestCase):
                                     AccountStatus.SUSPENDED)
 
         self.valid_transaction_id = "10001"
-        self.valid_amount = Decimal("99999")
+        self.valid_amount = Decimal("5")
         self.valid_account = self.active_account_0
         self.valid_authorization_code = "c13d9c63-d8c3-4876-a00c-81ab7c3ff1fc"
 
@@ -39,7 +39,7 @@ class TestCreditCardTransaction(unittest.TestCase):
         invalid_transaction_id = ""
         expected_message = "transaction_id cannot be blank."
 
-        # Act & Asset
+        # Act & Assert
         with self.assertRaises(ValueError) as context:
             CreditCardTransaction(invalid_transaction_id, Decimal("1000000"),
                 self.active_account_0, self.valid_authorization_code)
@@ -49,7 +49,7 @@ class TestCreditCardTransaction(unittest.TestCase):
     def test_amount_is_less_than_zero(self):
         """Test amount is less than 0"""
 
-        #Arrange
+        # Arrange
         invalid_amount = Decimal("-9")
         expected_message = "amount must be greater than zero."
 

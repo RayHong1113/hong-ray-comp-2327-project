@@ -8,6 +8,7 @@ from account.account_status import AccountStatus
 __author__ = "Ray Hong"
 __version__ = "1.0.0"
 
+
 class TestAccountStatus(unittest.TestCase):
     """Unit tests for the AccountStatus enumeration."""
 
@@ -20,5 +21,5 @@ class TestAccountStatus(unittest.TestCase):
         self.assertEqual(AccountStatus.CLOSED.value, 3)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
