@@ -10,7 +10,8 @@ __version__ = "1.0.0"
 
 
 class Transaction(ABC):
-    """Represents a bank account transaction."""
+    """Represents a bank account transaction derived from the 
+        BankAccount class."""
 
     def __init__(self,
         transaction_id: str,
@@ -52,13 +53,13 @@ class Transaction(ABC):
 
     @property
     def amount(self) -> Decimal:
-        """Returns the amount of the Transaction."""
+        """Returns the Decimal amount of the Transaction."""
 
         return self.__amount
 
     @property
     def status(self) -> TransactionStatus:
-        """Returns the status of the Transaction."""
+        """Returns the status enum of the Transaction."""
 
         return self.__status
 
@@ -77,7 +78,7 @@ class Transaction(ABC):
     @property
     @abstractmethod
     def fees(self) -> Decimal:
-        """Returns the fees to debit from the Transaction"""
+        """Returns the Decimal fees to debit from the Transaction"""
 
         pass
 

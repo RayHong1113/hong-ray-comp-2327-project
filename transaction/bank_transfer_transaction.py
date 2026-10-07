@@ -22,15 +22,18 @@ class BankTransferTransaction(Transaction):
         """Initializes a new BankTransferTransaction instance.
                 
             Args:
-                transaction_id (str): Represents the unique identity of the transaction.
+                transaction_id (str): Represents the unique identity 
+                    of the transaction.
                 amount (Decimal): Represents the amount of the transaction.
-                source_account (BankAccount): Represents the source account for the transaction.
-                target_account (BankAccount): Represents the target account for the transaction.
+                source_account (BankAccount): Represents the source 
+                    account for the transaction.
+                target_account (BankAccount): Represents the target account
+                    for the transaction.
     
             Raises:
-                ValueError: Raised when value of the argument representing the 
+                ValueError: Raised when value of the argument representing the
                     transaction id is a blank string
-                ValueError: Raised when value of the argument representing the 
+                ValueError: Raised when value of the argument representing the
                     amount is less than or equal to zero
         """
 
@@ -43,6 +46,8 @@ class BankTransferTransaction(Transaction):
 
     @property
     def fees(self) -> Decimal:
+        """Returns the Decimal fees associated with the BankTransferTransaction."""
+
         percentage_fee = self.amount * Decimal("0.007")
         base_fee = Decimal("1.00")
 
@@ -70,7 +75,8 @@ class BankTransferTransaction(Transaction):
             self.status = TransactionStatus.PROCESSED
 
     def __str__(self) -> str:
-        """Returns a string representation of the BankTransferTransaction object."""
+        """Returns a string representation of the BankTransferTransaction 
+            object."""
 
         return f"""ID: {self.transaction_id}
 STATUS: {self.status.name}

@@ -11,7 +11,9 @@ __version__ = "1.0.0"
 
 
 class CreditCardTransaction(Transaction):
-    """Represents an account at a financial institution."""
+    """Represents an account at a financial institution derived from the
+        BankAccount class that is used to process 
+        credit card transactions."""
 
     def __init__(self, transaction_id: str,
                     amount: Decimal,
@@ -45,6 +47,8 @@ class CreditCardTransaction(Transaction):
 
     @property
     def fees(self) -> Decimal:
+        """Returns the Decimal fees associated with the CreditCardTransaction."""
+
         percentage = Decimal("0.02")
 
         return self.amount * percentage
