@@ -177,11 +177,13 @@ class TestCreditCardTransaction(unittest.TestCase):
         test_transaction = CreditCardTransaction(self.valid_transaction_id, self.valid_amount,
             self.valid_account, self.valid_authorization_code)
 
-        expected_str = f"""ID: {self.valid_transaction_id}
-STATUS: {test_transaction.status.name}
-AMOUNT: ${self.valid_amount:,.2f}
-SOURCE ACCT: {self.valid_account.account_id}
-AUTH CODE: {test_transaction._CreditCardTransaction__authorization_code}"""
+        expected_str = (
+            f"ID: {self.valid_transaction_id}\n"
+            f"STATUS: {test_transaction.status.name}\n"
+            f"AMOUNT: ${self.valid_amount:,.2f}\n"
+            f"SOURCE ACCT: {self.valid_account.account_id}\n"
+            f"AUTH CODE: {test_transaction._CreditCardTransaction__authorization_code}"
+        )
 
         # Act
         actual_result = str(test_transaction)

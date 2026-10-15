@@ -78,7 +78,4 @@ class BankTransferTransaction(Transaction):
         """Returns a string representation of the BankTransferTransaction 
             object."""
 
-        return f"""ID: {self.transaction_id}
-STATUS: {self.status.name}
-AMOUNT: ${self.amount:,.2f}
-SOURCE ACCT: {self.account.account_id} --> TARGET ACCT: {self.__target_account.account_id}"""
+        return f"{super().__str__()} --> TARGET ACCT: {self.__target_account.account_id}"

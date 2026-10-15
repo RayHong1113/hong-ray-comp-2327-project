@@ -92,7 +92,8 @@ class Transaction(ABC):
     def __str__(self) -> str:
         """Returns a string representation of the Transaction."""
 
-        return f"""ID: {self.transaction_id}
-STATUS: {self.status.name}
-AMOUNT: ${self.amount:,.2f}
-SOURCE ACCT: {self.account.account_id}"""
+        return (f"ID: {self.transaction_id}\n"
+                f"STATUS: {self.status.name}\n"
+                f"AMOUNT: ${self.amount:,.2f}\n"
+                f"SOURCE ACCT: {self.account.account_id}"
+        )

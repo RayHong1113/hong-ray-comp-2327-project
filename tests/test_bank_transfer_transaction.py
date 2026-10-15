@@ -189,10 +189,13 @@ class TestBankTransferTransaction(unittest.TestCase):
         test_transaction = BankTransferTransaction(self.valid_transaction_id, self.valid_amount,
             self.valid_source_account, self.valid_target_account)
 
-        expected_str = f"""ID: {self.valid_transaction_id}
-STATUS: {test_transaction.status.name}
-AMOUNT: ${self.valid_amount:,.2f}
-SOURCE ACCT: {self.valid_source_account.account_id} --> TARGET ACCT: {self.valid_target_account.account_id}"""
+        expected_str = (
+            f"ID: {self.valid_transaction_id}\n"
+            f"STATUS: {test_transaction.status.name}\n"
+            f"AMOUNT: ${self.valid_amount:,.2f}\n"
+            f"SOURCE ACCT: {self.valid_source_account.account_id} --> "
+            f"TARGET ACCT: {self.valid_target_account.account_id}"
+        )
 
         # Act
         actual_result = str(test_transaction)

@@ -74,8 +74,5 @@ class CreditCardTransaction(Transaction):
         """Returns a string representation of the 
             CreditCardTransaction object."""
 
-        return f"""ID: {self.transaction_id}
-STATUS: {self.status.name}
-AMOUNT: ${self.amount:,.2f}
-SOURCE ACCT: {self.account.account_id}
-AUTH CODE: {self.__authorization_code}"""
+        return (f"{super().__str__()}\n"
+                f"AUTH CODE: {self.__authorization_code}")
