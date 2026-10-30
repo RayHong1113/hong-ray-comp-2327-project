@@ -15,11 +15,11 @@ class FeeStrategy(ABC):
     """
 
     @abstractmethod
-    def get_fee(self,transaction_amount: Decimal) -> Decimal:
-        """Returns the fees to be charged for completing a transaction..
+    def get_fee(self, transaction_amount: Decimal) -> Decimal:
+        """Returns the fees to be charged for completing a transaction.
 
         Args:
-            transaction_amount(Decimal): Represents the amount of 
+            transaction_amount (Decimal): Represents the amount of 
                 the transaction.
         """
 
