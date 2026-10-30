@@ -45,14 +45,6 @@ class CreditCardTransaction(Transaction):
 
         self.__authorization_code = authorization_code
 
-    @property
-    def fees(self) -> Decimal:
-        """Returns the Decimal fees associated with the CreditCardTransaction."""
-
-        percentage = Decimal("0.02")
-
-        return self.amount * percentage
-
     def process(self) -> None:
         """The method processes the transaction."""
 

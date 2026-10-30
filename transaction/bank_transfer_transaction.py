@@ -44,18 +44,6 @@ class BankTransferTransaction(Transaction):
 
         self.__target_account = target_account
 
-    @property
-    def fees(self) -> Decimal:
-        """Returns the Decimal fees associated with the BankTransferTransaction."""
-
-        percentage_fee = self.amount * Decimal("0.007")
-        base_fee = Decimal("1.00")
-
-        if percentage_fee >= base_fee:
-            return percentage_fee
-        else:
-            return base_fee
-
     def process(self) -> None:
         """The method processes the transaction."""
 
