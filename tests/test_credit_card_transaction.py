@@ -6,6 +6,7 @@ import unittest
 from decimal import Decimal
 from transaction import CreditCardTransaction, TransactionStatus
 from account import AccountStatus, BankAccount, Client
+from fee.percentage_fee_strategy import PercentageFeeStrategy
 
 __author__ = "Ray Hong"
 __version__ = "1.0.0"
@@ -97,10 +98,13 @@ class TestCreditCardTransaction(unittest.TestCase):
         # Arrange
         transfer_fee = Decimal("10")
         expected_result = transfer_fee * Decimal("0.02")
+        strategy = PercentageFeeStrategy(Decimal(0.02))
 
         # Act
         test_transaction = CreditCardTransaction(self.valid_transaction_id, transfer_fee,
             self.valid_account, self.valid_authorization_code)
+
+        test_transaction.set_fee_strategy(strategy)
 
         # Assert
         self.assertEqual(expected_result, test_transaction.fees)
