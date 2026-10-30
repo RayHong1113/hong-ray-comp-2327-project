@@ -6,6 +6,7 @@ import unittest
 from decimal import Decimal
 from transaction import BankTransferTransaction, TransactionStatus
 from account import AccountStatus, BankAccount, Client
+from fee.base_percentage_fee_strategy import BasePercentageFeeStrategy
 
 __author__ = "Ray Hong"
 __version__ = "1.0.0"
@@ -97,10 +98,13 @@ class TestBankTransferTransaction(unittest.TestCase):
         # Arrange a transfer fee than returns base fee
         transfer_fee = Decimal("10")
         expected_result = Decimal("1")
+        strategy = BasePercentageFeeStrategy(Decimal(1), Decimal(0.007))
 
         # Act
         test_transaction = BankTransferTransaction(self.valid_transaction_id, transfer_fee,
             self.valid_source_account, self.valid_target_account)
+
+        test_transaction.set_fee_strategy(strategy)
 
         # Assert
         self.assertEqual(expected_result, test_transaction.fees)
@@ -111,10 +115,13 @@ class TestBankTransferTransaction(unittest.TestCase):
         # Arrange a transfer fee than returns the percentage fee
         transfer_fee = Decimal("1000000")
         expected_result = transfer_fee * Decimal("0.007")
+        strategy = BasePercentageFeeStrategy(Decimal(1), Decimal(0.007))
 
         # Act
         test_transaction = BankTransferTransaction(self.valid_transaction_id, transfer_fee,
             self.valid_source_account, self.valid_target_account)
+
+        test_transaction.set_fee_strategy(strategy)
 
         # Assert
         self.assertEqual(expected_result, test_transaction.fees)
