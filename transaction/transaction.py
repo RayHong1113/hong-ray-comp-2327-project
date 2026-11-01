@@ -3,6 +3,7 @@
 from decimal import Decimal
 from abc import ABC, abstractmethod
 from account.bank_account import BankAccount
+from events.event import Event
 from fee import FeeStrategy
 from .transaction_status import TransactionStatus
 
@@ -47,6 +48,9 @@ class Transaction(ABC):
 
         self.__status = TransactionStatus.PENDING
 
+        # Initialize the processed event
+        self.__processed_event = Event()
+
     @property
     def transaction_id(self) -> str:
         """Returns the transaction_id string of the Transaction."""
@@ -85,6 +89,12 @@ class Transaction(ABC):
             return Decimal("0.0")
         else:
             return self.__fee_strategy.get_fee(self.__amount)
+
+    @property
+    def on_processed(self) -> Event:
+        """This property returns the reference to the processed Event."""
+
+        return self.__processed_event
 
     @abstractmethod
     def process(self) -> None:
