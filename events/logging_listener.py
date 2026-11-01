@@ -22,6 +22,11 @@ class LoggingListener(EventListener):
         """
 
         if not isinstance(sender, Transaction):
-            raise ValueError("sender must be a Transaction type.")
+            raise TypeError("sender must be a Transaction type.")
 
-        return sender
+        print(
+            f"TRANSACTION PROCESSED\n"
+            f"{'=' * 80}\n"
+            f"{sender}\n"
+            f"{'-' * 80}"
+        )
