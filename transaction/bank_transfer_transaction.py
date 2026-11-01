@@ -62,6 +62,9 @@ class BankTransferTransaction(Transaction):
             self.__target_account.deposit(self.amount)
             self.status = TransactionStatus.PROCESSED
 
+            # Notify the processed event listeners that the transaction has been processed
+            self.on_processed.notify(self)
+
     def __str__(self) -> str:
         """Returns a string representation of the BankTransferTransaction 
             object."""

@@ -62,6 +62,9 @@ class CreditCardTransaction(Transaction):
             self.account.withdraw(self.fees)
             self.status = TransactionStatus.PROCESSED
 
+            # Notify the processed event listeners that the transaction has been processed
+            self.on_processed.notify(self)
+
     def __str__(self) -> str:
         """Returns a string representation of the 
             CreditCardTransaction object."""
