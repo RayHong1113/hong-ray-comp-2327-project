@@ -1,9 +1,8 @@
-"""This module defines the LoggingListener Class. It represents 
+"""This module defines the Event Class. It represents 
     an object's event.
 """
 
 from events.event_listener import EventListener
-from transaction.transaction import Transaction
 
 __author__ = "Ray Hong"
 __version__ = "1.0.0"
@@ -33,13 +32,14 @@ class Event:
         """
 
 
-        self.__listeners.remove(listener)
+        if listener in self.__listeners:
+            self.__listeners.remove(listener)
 
-    def notify(self, sender: Transaction) -> None:
+    def notify(self, sender: object) -> None:
         """Notifies all registered listeners about the event.
 
             Args:
-                sender (Transaction): Represents the object that raised the event.
+                sender (object): Represents the object that raised the event.
         """
 
         for listener in self.__listeners:
