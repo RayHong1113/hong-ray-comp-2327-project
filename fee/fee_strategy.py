@@ -21,6 +21,9 @@ class FeeStrategy(ABC):
         Args:
             transaction_amount (Decimal): Represents the amount of 
                 the transaction.
+
+        Returns:
+            Decimal: The fees to be charged for completing a transaction.
         """
 
         pass

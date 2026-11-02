@@ -18,7 +18,7 @@ class LoggingListener(EventListener):
         Args:
             sender (object): Represents the object that raised the event.
         Raises:
-            ValueError: Raised when the sender is not a Transaction type.
+            TypeError: Raised when the sender is not a Transaction type.
         """
 
         if not isinstance(sender, Transaction):

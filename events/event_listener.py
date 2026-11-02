@@ -1,6 +1,6 @@
 """Defines the EventListener interface.
 
-A common interface for for all event listeners.
+A common interface for all event listeners.
 """
 
 from abc import ABC, abstractmethod
@@ -15,7 +15,8 @@ class EventListener(ABC):
 
     @abstractmethod
     def update(self, sender: object) -> None:
-        """The method defines an action (event handler) that can respond to an event.
+        """The method defines an action (event handler) that 
+            can respond to an event.
         
         Args: 
             sender (object): Represents the object that raised the event.

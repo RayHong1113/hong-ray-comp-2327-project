@@ -37,7 +37,6 @@ def main() -> None:
     fee_strategy = BasePercentageFeeStrategy(base_fee=Decimal("1.26"),
                                             percentage=Decimal(".0007"))
 
-
     # 4. Update the transaction instance such that it will use the fee
     #    strategy to calculate the fees.
     transaction_instance.set_fee_strategy(fee_strategy)

@@ -20,7 +20,9 @@ class Event:
         """Adds a listener to the event.
 
             Args:
-                listener (EventListener): Represents the listener to be added."""
+                listener (EventListener): Represents the 
+                    listener to be added.
+        """
 
         self.__listeners.append(listener)
 
@@ -28,7 +30,8 @@ class Event:
         """Removes a listener from the event.
 
             Args:
-                listener (EventListener): Represents the listener to be removed.
+                listener (EventListener): Represents the 
+                    listener to be removed.
         """
 
         if listener in self.__listeners:
@@ -38,7 +41,8 @@ class Event:
         """Notifies all registered listeners about the event.
 
             Args:
-                sender (object): Represents the object that raised the event.
+                sender (object): Represents the object 
+                    that raised the event.
         """
 
         for listener in self.__listeners:
