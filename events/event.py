@@ -31,7 +31,6 @@ class Event:
                 listener (EventListener): Represents the listener to be removed.
         """
 
-
         if listener in self.__listeners:
             self.__listeners.remove(listener)
 

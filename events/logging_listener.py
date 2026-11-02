@@ -12,7 +12,7 @@ __version__ = "1.0.0"
 class LoggingListener(EventListener):
     """Represents an event handler that is used for logging."""
 
-    def update(self, sender: object):
+    def update(self, sender: object) -> None:
         """The method defines an action that can respond to an event.
         
         Args:
