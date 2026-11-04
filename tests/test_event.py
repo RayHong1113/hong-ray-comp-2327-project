@@ -65,6 +65,17 @@ class TestEvent(unittest.TestCase):
         # Assert
         self.assertNotIn(self.listener, self.event._Event__listeners)
 
+    def test_remove_non_existent_listener(self):
+        """Test that remove_listener does not raise an exception when
+        removing a listener that is not in the list.
+        """
+
+        # Arrange & Act
+        self.event.remove_listener(self.listener)
+
+        # Assert
+        self.assertEqual([], self.event._Event__listeners)
+
     def test_notify_with_listener(self):
         """Test that notify invokes update on registered listeners."""
 
