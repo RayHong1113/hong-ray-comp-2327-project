@@ -24,6 +24,7 @@ class ClientServicesWindow(MainWindow):
         self._name_label.clear()
         self._email_label.clear()
         self._search_error_label.clear()
+        self._search_error_label.setVisible(False)
         self._account_table.setRowCount(0)
         self._client_number_line_edit.setFocus()
 
@@ -33,7 +34,7 @@ class ClientServicesWindow(MainWindow):
         self._exit_action.triggered.connect(self.__exit_action_triggered)
         self._clear_action.triggered.connect(self.__clear_action_triggered)
 
-        self.clients = self.__load_client_data()
+        self.__clients = self.__load_client_data()
 
     def __load_client_data(self) -> list:
         """The load_client_data() method returns a list containing all clients 
@@ -68,6 +69,7 @@ class ClientServicesWindow(MainWindow):
         self._name_label.clear()
         self._email_label.clear()
         self._search_error_label.clear()
+        self._search_error_label.setVisible(False)
         self._account_table.setRowCount(0)
         self._client_number_line_edit.setFocus()
         self._search_button.setEnabled(True)
@@ -80,15 +82,17 @@ class ClientServicesWindow(MainWindow):
         found_client = ""
 
         self._client_number_line_edit.setFocus()
+        self._client_number_line_edit.selectAll()
         entered_client = self._client_number_line_edit.text().strip()
 
-        for client in self.clients:
+        for client in self.__clients:
             if client[0] == entered_client:
                 found = True
                 found_client = client
 
         if found is False:
             self._search_error_label.setText("Client not found")
+            self._search_error_label.setVisible(True)
         else:
 
             self.__current_client = found_client
@@ -108,7 +112,7 @@ class ClientServicesWindow(MainWindow):
                     Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
                 )
 
-                balance = float(data[2])
+                balance = Decimal(data[2])
                 balance_item = QTableWidgetItem(f"${balance:,.2f}")
                 balance_item.setTextAlignment(
                     Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
@@ -122,7 +126,7 @@ class ClientServicesWindow(MainWindow):
                 self._account_table.setItem(row, 1, balance_item)
                 self._account_table.setItem(row, 2, status_item)
 
-    @Slot()
+    @Slot(int, int)
     def __account_row_double_clicked(self, row: int, column: int) -> None:
 
         status_text = self._account_table.item(row, 2).text()
@@ -148,6 +152,7 @@ class ClientServicesWindow(MainWindow):
         status = dialog.exec()
 
         if status == 0:
+            account_data[2] = f"{account.balance:.2f}"
             updated_balance = f"${account.balance:,.2f}"
             self._account_table.item(row, 1).setText(updated_balance)
 
@@ -159,9 +164,11 @@ class ClientServicesWindow(MainWindow):
     @Slot()
     def __clear_action_triggered(self) -> None:
 
+        self._client_number_line_edit.clear()
         self._name_label.clear()
         self._email_label.clear()
-        self.search_error_label.setVisible(False)
+        self._search_error_label.clear()
+        self._search_error_label.setVisible(False)
         self._account_table.setRowCount(0)
         self._client_number_line_edit.setFocus()
         self._search_button.setEnabled(True)
