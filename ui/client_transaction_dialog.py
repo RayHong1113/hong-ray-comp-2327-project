@@ -40,15 +40,6 @@ class ClientTransactionDialog(TransactionDialog):
     def __process_button_clicked(self) -> None:
         """Handles the click event of the process transaction button."""
 
-        message_box = QMessageBox(self)
-        message_box.setIcon(QMessageBox.Icon.Question)
-        message_box.setStandardButtons(
-            QMessageBox.StandardButton.Yes
-            | QMessageBox.StandardButton.No
-            | QMessageBox.StandardButton.Cancel
-        )
-        message_box.setDefaultButton(QMessageBox.StandardButton.Cancel)
-
         has_error = False
         text = self._amount_line_edit.text().strip()
 
@@ -69,10 +60,20 @@ class ClientTransactionDialog(TransactionDialog):
 
         if has_error is False:
 
+            # Clear previous errors and retrieve amount and type
             self._transaction_error_label.clear()
             amount = Decimal(text)
             transaction_type = self._transaction_type_combobox.currentText()
 
+            # Display a confirmation dialog for the transaction
+            message_box = QMessageBox(self)
+            message_box.setIcon(QMessageBox.Icon.Question)
+            message_box.setStandardButtons(
+                QMessageBox.StandardButton.Yes
+                | QMessageBox.StandardButton.No
+                | QMessageBox.StandardButton.Cancel
+            )
+            message_box.setDefaultButton(QMessageBox.StandardButton.Cancel)
             message_box.setText(
                 f"{transaction_type} ${amount:,.2f}\n"
                 f"Complete this transaction?"
@@ -80,6 +81,7 @@ class ClientTransactionDialog(TransactionDialog):
             message_box.setWindowTitle("Process Transaction")
             result = message_box.exec()
 
+            # Process the transaction if confirmed and handle errors
             if result == QMessageBox.StandardButton.Yes:
                 try:
                     if transaction_type == "Deposit":
