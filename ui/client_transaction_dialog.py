@@ -11,9 +11,17 @@ __version__ = "1.0.0"
 
 
 class ClientTransactionDialog(TransactionDialog):
-    """Represents a dialog window for processing transactions on a BankAccount."""
+    """Represents a dialog window for processing transactions 
+        on a BankAccount.
+    """
 
     def __init__(self, account: BankAccount):
+        """Initializes a new instance of the ClientTransactionDialog class.
+
+        Args:
+            account (BankAccount): The BankAccount instance for which the 
+                transaction is being processed.
+        """
         super().__init__()
 
         self.__account = account
