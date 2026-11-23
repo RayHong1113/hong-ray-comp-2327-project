@@ -31,7 +31,7 @@ class ClientServicesWindow(MainWindow):
     """
 
     def __init__(self):
-        """Initializes a new instance of the ClientServicesWindow class."""
+        """Initializes a new ClientServicesWindow instance."""
 
         super().__init__()
 
@@ -60,12 +60,13 @@ class ClientServicesWindow(MainWindow):
         self.__current_client = None
 
     def __load_client_data(self) -> list:
-        """The load_client_data() method returns a list containing all clients 
-            and their accounts in the "system".
+        """Returns a list containing all clients and their accounts in
+        the system.
 
-            Returns:
-                list: A list of clients and their accounts.
+        Returns:
+            list: A list of clients and their accounts.
         """
+
         return [
                 # Client 1: Only 1 account 
                 # (ACTIVE)
@@ -128,7 +129,6 @@ class ClientServicesWindow(MainWindow):
             self._search_error_label.setText("Client not found")
             self._search_error_label.setVisible(True)
         else:
-
             self.__current_client = found_client
 
             self._search_button.setEnabled(False)
@@ -137,7 +137,6 @@ class ClientServicesWindow(MainWindow):
             self._email_label.setText(found_client[3])
 
             for data in found_client[4]:
-
                 row = self._account_table.rowCount()
                 self._account_table.insertRow(row)
 
@@ -154,7 +153,6 @@ class ClientServicesWindow(MainWindow):
 
                 status_item = QTableWidgetItem(AccountStatus(int(data[3])).name)
                 status_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
-
 
                 self._account_table.setItem(row, 0, account_number_item)
                 self._account_table.setItem(row, 1, balance_item)
@@ -206,7 +204,6 @@ class ClientServicesWindow(MainWindow):
         """Handles the exit menu action triggered event."""
 
         self.close()
-
 
     @Slot()
     def __clear_action_triggered(self) -> None:

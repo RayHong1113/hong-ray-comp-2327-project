@@ -16,12 +16,13 @@ class ClientTransactionDialog(TransactionDialog):
     """
 
     def __init__(self, account: BankAccount):
-        """Initializes a new instance of the ClientTransactionDialog class.
+        """Initializes a new ClientTransactionDialog instance.
 
         Args:
-            account (BankAccount): The BankAccount instance for which the 
+            account (BankAccount): The BankAccount for which the
                 transaction is being processed.
         """
+
         super().__init__()
 
         self.__account = account
@@ -59,7 +60,6 @@ class ClientTransactionDialog(TransactionDialog):
             has_error = True
 
         if has_error is False:
-
             # Clear previous errors and retrieve amount and type
             self._transaction_error_label.clear()
             amount = Decimal(text)
