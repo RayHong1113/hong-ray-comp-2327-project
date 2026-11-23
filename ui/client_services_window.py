@@ -43,7 +43,9 @@ class ClientServicesWindow(MainWindow):
         self._search_error_label.clear()
         self._search_error_label.setVisible(False)
         self._account_table.setRowCount(0)
+        self._client_number_line_edit.clear()
         self._client_number_line_edit.setFocus()
+        self._search_button.setEnabled(True)
 
         # Connect signals to slots
         self._client_number_line_edit.textChanged.connect(self.__client_number_changed)
