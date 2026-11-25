@@ -32,18 +32,25 @@ class AboutDialog(QDialog):
         )
         description_label.setWordWrap(True)
         description_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        description_label.setStyleSheet("font-size: 12px;")
 
         title_label = QLabel("Yarrow-Mullein Bank Client Services")
         title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        title_label.setStyleSheet("font-size: 16px; font-weight: bold;")
 
         version_label = QLabel(f"Version {__version__}")
         version_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        version_label.setStyleSheet(
+            "font-size: 11px; font-weight: bold; color: #555555;"
+        )
 
         author_label = QLabel(f"Author: {__author__}")
         author_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        author_label.setStyleSheet("font-size: 11px; color: #444444;")
 
         email_label = QLabel("Email: ghong44 [at] academic.rrc.ca")
         email_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        email_label.setStyleSheet("font-size: 11px; color: #444444;")
 
         ok_button = QPushButton("OK")
         ok_button.setFixedWidth(80)
