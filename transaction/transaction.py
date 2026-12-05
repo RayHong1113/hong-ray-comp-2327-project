@@ -1,4 +1,4 @@
-"""The transaction module defines Transaction class in the within the transaction package."""
+"""The transaction module defines Transaction class within the transaction package."""
 
 from decimal import Decimal
 from abc import ABC, abstractmethod
@@ -99,7 +99,7 @@ class Transaction(ABC):
     @abstractmethod
     def process(self) -> None:
         """The method processes the transaction. When a 
-        transaction is processed"""
+            transaction is processed"""
 
         pass
 
@@ -108,7 +108,7 @@ class Transaction(ABC):
         
         Args:
             strategy (FeeStrategy): Represents the FeeStrategy
-            of the transaction.
+                of the transaction.
         """
 
         self.__fee_strategy = strategy

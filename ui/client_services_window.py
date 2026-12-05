@@ -20,15 +20,7 @@ __version__ = "1.0.0"
 
 
 class ClientServicesWindow(MainWindow):
-    """Represents a main window for looking up BankAccounts.
-
-    Attributes:
-        __clients (list): Contains all clients and their accounts
-            in the system.
-        __current_client (list | None): Stores the currently found
-            client data from the most recent search so that
-            double-clicked account rows can be accessed and updated.
-    """
+    """Represents a main window for looking up BankAccounts."""
 
     def __init__(self):
         """Initializes a new ClientServicesWindow instance."""
