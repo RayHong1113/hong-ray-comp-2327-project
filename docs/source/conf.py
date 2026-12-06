@@ -1,8 +1,10 @@
+"""Configuration file for the Sphinx documentation builder."""
+
 import os
 import sys
 
 # Adds the project directory to the Python PATH
-sys.path.insert(0, os.path.abspath("../.."))  
+sys.path.insert(0, os.path.abspath("../.."))
 
 # Configuration file for the Sphinx documentation builder.
 #
@@ -20,7 +22,7 @@ release = '1.0.0'
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
-extensions = ["sphinx.ext.autodoc", 
+extensions = ["sphinx.ext.autodoc",
               "sphinx.ext.napoleon",]
 
 templates_path = ['_templates']
@@ -34,6 +36,7 @@ exclude_patterns = []
 html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
 
+# -- Options for autodoc -------------------------------------------------
 autodoc_typehints = 'signature'
 autodoc_member_order = 'bysource'
 autodoc_default_options = {
