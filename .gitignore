@@ -95,3 +95,6 @@ cython_debug/
 # OS
 .DS_Store
 Thumbs.db
+
+# Inno Setup
+*.iss
